@@ -1,8 +1,9 @@
-<% layout("/layouts/boilerplate") %>
+<% layout("layouts/boilerplate") %>
 <div class="row mt-3">
-    <div class="col-8 offset-2">
+    <div class="col-12 col-md-8 mx-auto">
     <h3>Create a new listing</h3>
-    <form action="/listings" method="POST" novalidate class="needs-validation">
+    <form action="/listings" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+        <!-- Title -->
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
             <input 
@@ -12,27 +13,29 @@
             class="form-control"
             required>
             <div class="valid-feedback">Title Looks good!</div>
+            <div class="invalid-feedback">Please enter a title.</div>
         </div>
 
+        <!-- Description -->
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
             <textarea 
             name="listing[description]"  
             class="form-control" 
-            required>
-            </textarea>
+            required></textarea>
+            <div class="valid-feedback">Nice description!</div>
             <div class="invalid-feedback">Please enter a short description</div>
         </div>
 
         <div class="mb-3">
-            <label for="image" class="form-label">Image Link</label>
+            <label for="image" class="form-label">Upload Listing Image</label>
             <input 
-            type="text" 
+            type="file" 
             name="listing[image]" 
-            placeholder="enter image URL/Link"
-            class="form-control" >
+            class="form-control" required />
         </div>
 
+        <!-- Price and Country -->
         <div class="row">
             <div class="mb-3 col-md-4">
                 <label for="price" class="form-label">Price</label>
@@ -40,6 +43,7 @@
                 name="listing[price]" 
                 placeholder="1200"
                 class="form-control" required>
+                <div class="valid-feedback">Price added.</div>
                 <div class="invalid-feedback">Price should be valid</div>
             </div>
         
@@ -49,10 +53,12 @@
                 name="listing[country]" 
                 placeholder="India"
                 class="form-control" required>
+                <div class="valid-feedback">Country looks good.</div>
                 <div class="invalid-feedback">Country name should be valid</div>
             </div>
         </div>
 
+        <!-- Location -->
         <div class="mb-3">
             <label for="location" class="form-label">Location</label>
             <input type="text" 
@@ -61,8 +67,33 @@
             class="form-control" required>
             <div class="invalid-feedback">Location should be valid</div>
         </div>
+
+        <!-- Category -->
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="listing[category]" class="form-select" required>
+              <option value="">Select Category</option>
+              <option>Trending</option>
+              <option>Rooms</option>
+              <option>Mountain</option>
+              <option>Villas</option>
+              <option>Arctic</option>
+              <option>Pool</option>
+              <option>Beach</option>
+              <option>Cabin</option>
+              <option>Nature</option>
+              <option>City</option>
+              <option>Luxury</option>
+              <option>Family</option>
+              <option>Pet Friendly</option>
+            </select>
+
+            <div class="invalid-feedback">
+              Please select a category.
+            </div>
+          </div>
         
-        <button class="btn btn-dark add-btn mt-3">Add</button>
+        <button class="btn btn-dark add-btn mt-3">Add Listing</button>
     </form>
     </div>
 </div>
