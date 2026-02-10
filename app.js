@@ -82,15 +82,15 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
+
 //routes
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
-
-
-app.get("/", (req, res) => {
-  res.redirect("/listings");
-});
 
 
 app.all("*", (req, res, next) => {
