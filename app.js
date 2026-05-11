@@ -82,6 +82,15 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/privacy", (req, res) => {
+  res.render("static/privacy.ejs");
+});
+
+app.get("/term", (req, res) => {
+  res.render("static/term.ejs");
+});
+
+
 app.get("/", (req, res) => {
   res.redirect("/listings");
 });
@@ -97,6 +106,8 @@ app.all("*", (req, res, next) => {
   next(new ExpressError(404, "Page Not Found!"));
 });
 
+
+//Error handling middleware
 app.use((err, req, res, next) => {
   logger(err, req);
   let { statusCode = 500, message = "something went wrong!" } = err;
